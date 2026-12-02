@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="blue" data-language="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI 组件库 · 零依赖静态预览</title>
+    <!-- 只需这一个 CSS 文件，就能在任意 HTML 页面获得同一套流光玻璃观感 -->
+    <link rel="stylesheet" href="../dist/styles.css" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        color: #0a1020;
+        background:
+          radial-gradient(1100px 560px at 10% -10%, var(--tint-1), var(--tint-1f)),
+          radial-gradient(900px 480px at 92% 2%, var(--tint-2), var(--tint-2f)),
+          radial-gradient(820px 620px at 58% 106%, var(--tint-3), var(--tint-3f)),
+          linear-gradient(180deg, var(--bg-top), var(--bg-mid) 50%, var(--bg-bottom));
+        background-attachment: fixed;
+        min-height: 100vh;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 20px 60px; }
+      .panel {
+        background: var(--card);
+        backdrop-filter: blur(var(--blur));
+        -webkit-backdrop-filter: blur(var(--blur));
+        border: 1px solid var(--glass-line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px 22px;
+        margin-bottom: 18px;
+      }
+      h1 { margin: 0 0 4px; font-size: 22px; }
+      h2 { margin: 0 0 12px; font-size: 15px; color: var(--ink-soft); }
+      .sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+      .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+      .sw { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); cursor: pointer; padding: 0; box-shadow: 0 1px 3px rgba(12,24,48,.18); }
+      .sw.on { box-shadow: 0 0 0 2px var(--accent), 0 2px 6px rgba(12,24,48,.22); }
+      .lang { border: 1px solid var(--line); background: var(--glass); border-radius: 999px; padding: 5px 12px; font-size: 12px; cursor: pointer; color: var(--ink-soft); }
+      .lang.on { background: var(--accent-soft); color: var(--accent-deep); border-color: transparent; }
+      .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+      .stack { display: flex; flex-direction: column; gap: 14px; }
+      .hint { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .menu {
+        border: 1px solid var(--glass-line);
+        border-radius: var(--radius-sm);
+        background: var(--glass-strong);
+        backdrop-filter: blur(var(--blur));
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .menu .item { padding: 9px 12px; font-size: 13px; display: flex; justify-content: space-between; gap: 10px; }
+      .menu .item + .item { border-top: 1px solid var(--line); }
+      .menu .item.active { background: var(--accent-soft); color: var(--accent-deep); }
+      .menu .item small { color: var(--muted); }
+      .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; }
+      .tok { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+      .chip { width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgba(16,30,60,.14); flex: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="panel">
+        <h1>流光玻璃 UI 组件库 · 零依赖静态预览</h1>
+        <p class="sub">
+          本页没有任何 JavaScript 框架，只靠 <code>dist/styles.css</code> + 原生标签，
+          证明样式可以脱离 React 独立使用。切换主题/语种靠改 <code>&lt;html&gt;</code> 的 data 属性。
+        </p>
+
+        <div class="bar" id="themeBar"></div>
+        <div class="bar" id="langBar">
+          <button class="lang" data-lang="en">English</button>
+          <button class="lang" data-lang="ja">日本語</button>
+          <button class="lang" data-lang="ko">한국어</button>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="panel stack">
+          <h2>表单控件</h2>
+          <label class="ui-field block">
+            <span class="ui-field-label">昵称</span>
+            <span class="ui-input-wrap ui-md"><input class="ui-input" placeholder="请输入" /></span>
+            <span class="ui-field-hint">2–16 个字符</span>
+          </label>
+
+          <label class="ui-field block">
+            <span class="ui-field-label">搜索</span>
+            <span class="ui-input-wrap ui-md">
+              <span class="ui-input-lead">🔍</span>
+              <input class="ui-input" placeholder="输入关键字" />
+              <span class="ui-input-trail">⌘K</span>
+            </span>
+          </label>
+
+          <label class="ui-field block invalid">
+            <span class="ui-field-label">必填项</span>
+            <span class="ui-input-wrap ui-md"><input class="ui-input" value="错误示例" /></span>
+            <span class="ui-field-hint">这一项必填</span>
+          </label>
+
+          <label class="ui-field block">
+            <span class="ui-field-label">学习笔记</span>
+            <textarea class="ui-textarea" rows="4" placeholder="支持换行"></textarea>
+          </label>
+
+          <div class="ui-switch-row">
+            <button type="button" role="switch" aria-checked="true" class="ui-switch on"><span class="ui-switch-knob"></span></button>
+            <span class="ui-switch-text">
+              <span class="ui-switch-label">自动朗读</span>
+              <span class="ui-field-hint">每个句子读两遍</span>
+            </span>
+          </div>
+
+          <span class="ui-slider-row">
+            <span class="ui-slider-label">语速</span>
+            <input type="range" class="ui-slider" min="0" max="100" step="1" value="45" style="--ui-fill: 45%" />
+            <span class="ui-slider-display">0.9×</span>
+          </span>
+
+          <span class="ui-field">
+            <span class="ui-field-label">分段</span>
+            <span class="ui-segmented ui-md">
+              <button type="button" class="ui-seg-btn active">逐句</button>
+              <button type="button" class="ui-seg-btn">整段</button>
+              <button type="button" class="ui-seg-btn" disabled>逐词</button>
+            </span>
+          </span>
+        </div>
+
+        <div class="panel stack">
+          <h2>下拉浮层</h2>
+          <span class="ui-field">
+            <span class="ui-field-label">目标语种</span>
+            <button type="button" class="select-field open">
+              <span class="sf-label">日语</span>
+              <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 6l8 8 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </span>
+          <div class="menu">
+            <div class="item">英语<small>English</small></div>
+            <div class="item active">日语<small>日本語</small></div>
+            <div class="item">韩语<small>한국어</small></div>
+          </div>
+
+          <h2>主题令牌</h2>
+          <div class="tokens">
+            <div class="tok"><span class="chip" style="background: var(--accent)"></span><code>--accent</code></div>
+            <div class="tok"><span class="chip" style="background: var(--accent-soft)"></span><code>--accent-soft</code></div>
+            <div class="tok"><span class="chip" style="background: var(--glass)"></span><code>--glass</code></div>
+            <div class="tok"><span class="chip" style="background: var(--ink)"></span><code>--ink</code></div>
+            <div class="tok"><span class="chip" style="background: var(--muted)"></span><code>--muted</code></div>
+            <div class="tok"><span class="chip" style="background: var(--accent-light); border-radius: 11px"></span><code>--radius</code></div>
+          </div>
+          <p class="hint">
+            换肤只需改 <code>&lt;html data-theme="pink" data-language="ja"&gt;</code>，
+            所有组件的 hover / press / focus 反馈色都会跟随强调色自动派生。
+          </p>
+
+          <h2>控制台组件（v0.2）</h2>
+          <p class="hint">运维后台通用件，全部复用同一套令牌；<code>data-mode="dark"</code> 时一起变成墨玻璃。</p>
+          <div class="uk-panel is-tight" style="margin-bottom: 12px">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px">
+              <button class="uk-btn uk-btn-primary uk-btn-sm">主按钮</button>
+              <button class="uk-btn uk-btn-sm">次按钮</button>
+              <button class="uk-btn uk-btn-ghost uk-btn-sm">幽灵</button>
+              <button class="uk-btn uk-btn-danger uk-btn-sm">危险</button>
+              <span class="uk-badge uk-badge-success"><i class="uk-badge-dot"></i>运行中</span>
+              <span class="uk-badge uk-badge-warning"><i class="uk-badge-dot"></i>降级</span>
+              <span class="uk-badge is-outline">v0.2.0</span>
+              <span class="uk-tip-wrap">
+                <span class="uk-badge uk-badge-info">悬浮试试</span>
+                <span class="uk-tip uk-tip-top" role="tooltip">Tooltip 不依赖 JS</span>
+              </span>
+            </div>
+            <div class="uk-tabs uk-tabs-sm" style="margin-bottom:12px">
+              <button class="uk-tab is-on">概览</button>
+              <button class="uk-tab">指标</button>
+              <button class="uk-tab">日志</button>
+            </div>
+            <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center">
+              <div class="uk-meter" style="width:130px">
+                <div class="uk-meter-head"><span class="uk-meter-label">CPU</span><span class="uk-spacer"></span><span class="uk-meter-value">38%</span></div>
+                <div class="uk-meter-track"><i class="uk-meter-fill is-accent" style="width:38%"></i></div>
+              </div>
+              <div class="uk-meter" style="width:130px">
+                <div class="uk-meter-head"><span class="uk-meter-label">内存</span><span class="uk-spacer"></span><span class="uk-meter-value">76%</span></div>
+                <div class="uk-meter-track"><i class="uk-meter-fill is-warning" style="width:76%"></i></div>
+              </div>
+              <div class="uk-meter" style="width:130px">
+                <div class="uk-meter-head"><span class="uk-meter-label">磁盘</span><span class="uk-spacer"></span><span class="uk-meter-value">94%</span></div>
+                <div class="uk-meter-track"><i class="uk-meter-fill is-danger" style="width:94%"></i></div>
+              </div>
+              <button id="modeToggle" class="uk-btn uk-btn-sm" type="button">切换明暗</button>
+            </div>
+          </div>
+          <div class="uk-empty is-compact">
+            <div class="uk-empty-title">暂无告警</div>
+            <div class="uk-empty-hint">所有服务都在 SLO 之内</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const THEMES = [
+        ['blue', '#0a6cff'], ['indigo', '#5856d6'], ['purple', '#af52de'], ['pink', '#ff2d55'],
+        ['teal', '#30b0c7'], ['green', '#34c759'], ['orange', '#ff9500'], ['graphite', '#8e8e93'],
+      ];
+      const DEFAULTS = { en: 'blue', ja: 'pink', ko: 'teal' };
+      const root = document.documentElement;
+
+      const bar = document.getElementById('themeBar');
+      THEMES.forEach(([id, color]) => {
+        const btn = document.createElement('button');
+        btn.className = 'sw';
+        btn.style.background = color;
+        btn.dataset.theme = id;
+        btn.title = id;
+        btn.onclick = () => {
+          root.dataset.theme = id;
+          root.dataset.lang = root.dataset.language;
+          sync();
+        };
+        bar.appendChild(btn);
+      });
+
+      document.querySelectorAll('.lang').forEach((btn) => {
+        btn.onclick = () => {
+          const lang = btn.dataset.lang;
+          root.dataset.language = lang;
+          root.dataset.theme = DEFAULTS[lang];
+          sync();
+        };
+      });
+
+      document.getElementById('modeToggle').onclick = () => {
+        root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
+      };
+
+      function sync() {
+        document.querySelectorAll('.sw').forEach((b) => b.classList.toggle('on', b.dataset.theme === root.dataset.theme));
+        document.querySelectorAll('.lang').forEach((b) => b.classList.toggle('on', b.dataset.lang === root.dataset.language));
+      }
+
+      sync();
+    </script>
+  </body>
+</html>

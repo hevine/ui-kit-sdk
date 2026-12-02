@@ -1,0 +1,351 @@
+/* ============================================================
+   主题令牌 —— :root 默认值
+   [data-theme] 覆盖；[data-language] 承载语种细节
+   换肤只改这里，组件样式自动跟随
+   ============================================================ */
+
+:root {
+  /* 默认浅色；[data-mode='dark'] 会整体换成墨玻璃配色 */
+  color-scheme: light;
+
+  --ink: #0a1020;
+  --ink-soft: #37425a;
+  --muted: #6a7488;
+
+  --line: rgba(16, 30, 60, 0.08);
+  --line-strong: rgba(16, 30, 60, 0.14);
+
+  /* 主题色：默认「海湾蓝」，[data-theme] 会整体覆盖 */
+  --accent: #0a6cff;
+  --accent-deep: #0055d4;
+  --accent-light: #4a92ff;
+  --accent-rgb: 10, 108, 255;
+  --accent-soft: rgba(var(--accent-rgb), 0.11);
+
+  /* 交互动效全部由强调色派生：hover 亮一档、press 沉一档、wash 为玻璃薄染层
+     这样换任何主题色，按钮的悬停/按压反馈都自动跟着色系走 */
+  --accent-hover: #2b86ff;
+  --accent-hover-deep: #0b63e8;
+  --accent-press: #0050c8;
+  --accent-wash: rgba(var(--accent-rgb), 0.08);
+  --accent-wash-strong: rgba(var(--accent-rgb), 0.15);
+  --accent-ring: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+  --accent-glow: 0 12px 26px -14px rgba(var(--accent-rgb), 0.85);
+
+  /* 环境光背景（随主题变化） */
+  --tint-1: #d3e6ff;
+  --tint-1f: rgba(211, 230, 255, 0);
+  --tint-2: #ffe1ee;
+  --tint-2f: rgba(255, 225, 238, 0);
+  --tint-3: #d6f5ea;
+  --tint-3f: rgba(214, 245, 234, 0);
+  --bg-top: #f6f9ff;
+  --bg-mid: #eef3fb;
+  --bg-bottom: #f7f2ee;
+  --bg-flat: #eaeff8;
+  --blob-a: #7fb6ff;
+  --blob-af: rgba(127, 182, 255, 0);
+  --blob-b: #ffb8d7;
+  --blob-bf: rgba(255, 184, 215, 0);
+
+  --teal: #0b8f83;
+  --teal-soft: rgba(11, 143, 131, 0.12);
+  --gold: #a9761a;
+  --gold-soft: rgba(206, 150, 40, 0.15);
+  --ok: #12854c;
+  --warn: #b07515;
+  --danger: #cf3b3b;
+
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-soft: rgba(255, 255, 255, 0.42);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-line: rgba(255, 255, 255, 0.72);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+
+  --paper-deep: rgba(255, 255, 255, 0.46);
+  --card: rgba(255, 255, 255, 0.62);
+
+  --radius: 26px;
+  --radius-sm: 14px;
+  --blur: 28px;
+
+  --shadow-sm: 0 1px 2px rgba(12, 24, 48, 0.05), 0 8px 20px -14px rgba(12, 24, 48, 0.3);
+  --shadow: 0 1px 2px rgba(12, 24, 48, 0.05), 0 24px 50px -28px rgba(12, 24, 48, 0.42);
+
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'PingFang SC',
+    'Hiragino Sans GB', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --serif: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', 'Hiragino Sans GB',
+    'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --brand-serif: 'Songti SC', 'Source Han Serif SC', 'Noto Serif SC', Georgia, serif;
+
+  /* 控件层令牌：浅色是「白玻璃」，[data-mode='dark'] 会整体换成「墨玻璃」。
+     组件样式与宿主都读这一组，不要在业务侧再写一份白色。 */
+  --control-bg: rgba(255, 255, 255, 0.82);
+  --control-bg-strong: rgba(255, 255, 255, 0.94);
+  --control-bg-soft: rgba(255, 255, 255, 0.66);
+  --control-border: rgba(255, 255, 255, 0.95);
+  --control-edge: rgba(255, 255, 255, 0.9);
+  --control-placeholder: rgba(106, 116, 136, 0.7);
+  --control-inset: inset 0 1px 2px rgba(12, 24, 48, 0.07);
+  --control-knob: #ffffff;
+}
+
+/* ============================================================
+   Apple 系统配色主题（浅色模式）
+   每套主题只改强调色与环境光，玻璃层的结构保持一致
+   ============================================================ */
+
+[data-theme='blue'] {
+  --accent: #0a6cff;
+  --accent-deep: #0055d4;
+  --accent-light: #4a92ff;
+  --accent-rgb: 10, 108, 255;
+  --accent-hover: #2b86ff;
+  --accent-hover-deep: #0b63e8;
+  --accent-press: #0050c8;
+  --blob-a: #7fb6ff;
+  --blob-af: rgba(127, 182, 255, 0);
+  --blob-b: #ffb8d7;
+  --blob-bf: rgba(255, 184, 215, 0);
+}
+
+[data-theme='indigo'] {
+  --accent: #5856d6;
+  --accent-deep: #3a38a8;
+  --accent-light: #8b89ee;
+  --accent-rgb: 88, 86, 214;
+  --accent-hover: #6f6de0;
+  --accent-hover-deep: #4a48c0;
+  --accent-press: #37359f;
+  --blob-a: #9d9bff;
+  --blob-af: rgba(157, 155, 255, 0);
+  --blob-b: #ffc2e0;
+  --blob-bf: rgba(255, 194, 224, 0);
+  --tint-1: #dcdbff;
+  --tint-1f: rgba(220, 219, 255, 0);
+  --tint-2: #ffe4f2;
+  --tint-2f: rgba(255, 228, 242, 0);
+  --tint-3: #e2e4ff;
+  --tint-3f: rgba(226, 228, 255, 0);
+  --bg-top: #f7f7ff;
+  --bg-mid: #eeeffb;
+  --bg-bottom: #f7f0f6;
+  --bg-flat: #efeffa;
+}
+
+[data-theme='purple'] {
+  --accent: #af52de;
+  --accent-deep: #8a34b5;
+  --accent-light: #cb8bee;
+  --accent-rgb: 175, 82, 222;
+  --accent-hover: #c06ee8;
+  --accent-hover-deep: #9c47c7;
+  --accent-press: #8232ab;
+  --blob-a: #c9a4ff;
+  --blob-af: rgba(201, 164, 255, 0);
+  --blob-b: #ffc0ea;
+  --blob-bf: rgba(255, 192, 234, 0);
+  --tint-1: #e8dbff;
+  --tint-1f: rgba(232, 219, 255, 0);
+  --tint-2: #ffe0f4;
+  --tint-2f: rgba(255, 224, 244, 0);
+  --tint-3: #e6e0ff;
+  --tint-3f: rgba(230, 224, 255, 0);
+  --bg-top: #faf7ff;
+  --bg-mid: #f3eefb;
+  --bg-bottom: #f8f0f8;
+  --bg-flat: #f2ecf9;
+}
+
+[data-theme='pink'] {
+  --accent: #ff2d55;
+  --accent-deep: #d31a3f;
+  --accent-light: #ff6b8a;
+  --accent-rgb: 255, 45, 85;
+  --accent-hover: #ff5478;
+  --accent-hover-deep: #e02b4c;
+  --accent-press: #c01735;
+  --blob-a: #ffa8bd;
+  --blob-af: rgba(255, 168, 189, 0);
+  --blob-b: #ffd0c2;
+  --blob-bf: rgba(255, 208, 194, 0);
+  --tint-1: #ffdde4;
+  --tint-1f: rgba(255, 221, 228, 0);
+  --tint-2: #ffe6dc;
+  --tint-2f: rgba(255, 230, 220, 0);
+  --tint-3: #ffe0ef;
+  --tint-3f: rgba(255, 224, 239, 0);
+  --bg-top: #fff8f9;
+  --bg-mid: #fdf0f2;
+  --bg-bottom: #fbf2ec;
+  --bg-flat: #fbeef1;
+}
+
+[data-theme='teal'] {
+  --accent: #30b0c7;
+  --accent-deep: #1d8a9e;
+  --accent-light: #6fd0e0;
+  --accent-rgb: 48, 176, 199;
+  --accent-hover: #45c2d8;
+  --accent-hover-deep: #2a9db2;
+  --accent-press: #1e8496;
+  --blob-a: #8fdce8;
+  --blob-af: rgba(143, 220, 232, 0);
+  --blob-b: #c4f0d8;
+  --blob-bf: rgba(196, 240, 216, 0);
+  --tint-1: #d6f2f8;
+  --tint-1f: rgba(214, 242, 248, 0);
+  --tint-2: #ddf6ea;
+  --tint-2f: rgba(221, 246, 234, 0);
+  --tint-3: #e2f6f4;
+  --tint-3f: rgba(226, 246, 244, 0);
+  --bg-top: #f6fdfe;
+  --bg-mid: #edf8f9;
+  --bg-bottom: #f0f9f2;
+  --bg-flat: #e9f4f6;
+}
+
+[data-theme='green'] {
+  --accent: #34c759;
+  --accent-deep: #218a3d;
+  --accent-light: #6fdd8b;
+  --accent-rgb: 52, 199, 89;
+  --accent-hover: #4fd472;
+  --accent-hover-deep: #2baa4e;
+  --accent-press: #1c8f3f;
+  --blob-a: #a8e6b0;
+  --blob-af: rgba(168, 230, 176, 0);
+  --blob-b: #d8f5c8;
+  --blob-bf: rgba(216, 245, 200, 0);
+  --tint-1: #ddf6e2;
+  --tint-1f: rgba(221, 246, 226, 0);
+  --tint-2: #eef8d9;
+  --tint-2f: rgba(238, 248, 217, 0);
+  --tint-3: #d8f5e6;
+  --tint-3f: rgba(216, 245, 230, 0);
+  --bg-top: #f7fdf8;
+  --bg-mid: #eef8f0;
+  --bg-bottom: #f6f9ee;
+  --bg-flat: #eaf5ec;
+}
+
+[data-theme='orange'] {
+  --accent: #ff9500;
+  --accent-deep: #c46f00;
+  --accent-light: #ffb44d;
+  --accent-rgb: 255, 149, 0;
+  --accent-hover: #ffa92b;
+  --accent-hover-deep: #e08200;
+  --accent-press: #c06e00;
+  --blob-a: #ffc98a;
+  --blob-af: rgba(255, 201, 138, 0);
+  --blob-b: #ffe0b8;
+  --blob-bf: rgba(255, 224, 184, 0);
+  --tint-1: #ffe8cc;
+  --tint-1f: rgba(255, 232, 204, 0);
+  --tint-2: #fff0d6;
+  --tint-2f: rgba(255, 240, 214, 0);
+  --tint-3: #ffe2c9;
+  --tint-3f: rgba(255, 226, 201, 0);
+  --bg-top: #fffbf5;
+  --bg-mid: #fbf4e9;
+  --bg-bottom: #fbf1e4;
+  --bg-flat: #fbf1e6;
+}
+
+[data-theme='graphite'] {
+  --accent: #8e8e93;
+  --accent-deep: #636366;
+  --accent-light: #aeaeb2;
+  --accent-rgb: 142, 142, 147;
+  --accent-hover: #a5a5aa;
+  --accent-hover-deep: #7c7c81;
+  --accent-press: #636366;
+  --blob-a: #c7c7cc;
+  --blob-af: rgba(199, 199, 204, 0);
+  --blob-b: #e0e0e5;
+  --blob-bf: rgba(224, 224, 229, 0);
+  --tint-1: #e8e8ed;
+  --tint-1f: rgba(232, 232, 237, 0);
+  --tint-2: #f0f0f4;
+  --tint-2f: rgba(240, 240, 244, 0);
+  --tint-3: #e4e4e9;
+  --tint-3f: rgba(228, 228, 233, 0);
+  --bg-top: #fbfbfc;
+  --bg-mid: #f3f3f6;
+  --bg-bottom: #f7f7f9;
+  --bg-flat: #eff0f3;
+  --glass: rgba(255, 255, 255, 0.66);
+}
+
+/* ============================================================
+   明暗模式 —— 与「主题色」正交
+   ------------------------------------------------------------
+   data-theme 决定强调色（blue / pink / teal …），
+   data-mode  决定明暗（light / dark）。两者可任意组合：
+     <html data-theme="indigo" data-mode="dark">
+   只写 data-theme、不写 data-mode 时沿用 :root 的浅色默认值，
+   所以对既有宿主完全向后兼容。
+   这里刻意不覆盖 --accent 系列：强调色仍由 [data-theme] 决定，
+   换主题色时深/浅两套外观都跟着换。
+   ============================================================ */
+[data-mode='dark'] {
+  color-scheme: dark;
+
+  --ink: #f1f4fa;
+  --ink-soft: rgba(241, 244, 250, 0.72);
+  --muted: rgba(241, 244, 250, 0.5);
+
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.17);
+
+  --glass: rgba(30, 34, 46, 0.58);
+  --glass-soft: rgba(28, 32, 44, 0.42);
+  --glass-strong: rgba(38, 43, 58, 0.8);
+  --glass-line: rgba(255, 255, 255, 0.14);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --card: rgba(30, 34, 46, 0.82);
+  --paper-deep: rgba(18, 21, 30, 0.6);
+
+  --tint-1: #16294a;
+  --tint-1f: rgba(22, 41, 74, 0);
+  --tint-2: #3a1c39;
+  --tint-2f: rgba(58, 28, 57, 0);
+  --tint-3: #12332f;
+  --tint-3f: rgba(18, 51, 47, 0);
+  --bg-top: #0b0d15;
+  --bg-mid: #070910;
+  --bg-bottom: #0c0a12;
+  --bg-flat: #0d0f17;
+  --blob-a: #123a6b;
+  --blob-af: rgba(18, 58, 107, 0);
+  --blob-b: #4a1240;
+  --blob-bf: rgba(74, 18, 64, 0);
+
+  --teal: #4fd6c4;
+  --teal-soft: rgba(79, 214, 196, 0.16);
+  --gold: #e5bd63;
+  --gold-soft: rgba(229, 189, 99, 0.16);
+  --ok: #4bd696;
+  --warn: #f0be5c;
+  --danger: #ff7b78;
+
+  --accent-soft: rgba(var(--accent-rgb), 0.2);
+  --accent-wash: rgba(var(--accent-rgb), 0.16);
+  --accent-wash-strong: rgba(var(--accent-rgb), 0.26);
+  --accent-ring: 0 0 0 3px rgba(var(--accent-rgb), 0.3);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 26px -18px rgba(0, 0, 0, 0.85);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 28px 60px -30px rgba(0, 0, 0, 0.95);
+
+  /* 控件层：浅色时是「白玻璃」，深色时是「墨玻璃」。console.css 里的暗色
+     适配规则与宿主可直接读这些令牌，不必各自硬编码一套颜色。 */
+  --control-bg: rgba(38, 43, 58, 0.72);
+  --control-bg-strong: rgba(48, 54, 72, 0.86);
+  --control-bg-soft: rgba(28, 32, 44, 0.6);
+  --control-border: rgba(255, 255, 255, 0.14);
+  --control-edge: rgba(255, 255, 255, 0.12);
+  --control-placeholder: rgba(241, 244, 250, 0.34);
+  --control-inset: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  --control-knob: #e9edf7;
+}
