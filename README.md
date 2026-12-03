@@ -75,7 +75,7 @@
 
 ```bash
 cd /你的/工程
-npm i file:/Users/zhua/WorkBuddy/2026-11-22-14-24-29/ui-kit-sdk
+npm i file:/Users/zhua/workSpace/projects/ui-kit-sdk
 ```
 
 或发布后：

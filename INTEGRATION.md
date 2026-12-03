@@ -2,7 +2,7 @@
 
 > 目标读者：要把【流光玻璃 UI 组件库】接入到本机其它系统的开发者。
 > 适用版本：`@waiyubaodian/ui-kit` v0.2.0（`v0.1.0` 的表单组件与主题 API 全部向后兼容）
-> SDK 位置：`/Users/zhua/WorkBuddy/2026-11-22-14-24-29/ui-kit-sdk`
+> SDK 位置：`/Users/zhua/workSpace/projects/ui-kit-sdk`
 
 ---
 
@@ -59,7 +59,7 @@
 
 ```bash
 cd /你的/工程
-npm i file:/Users/zhua/WorkBuddy/2026-11-22-14-24-29/ui-kit-sdk
+npm i file:/Users/zhua/workSpace/projects/ui-kit-sdk
 ```
 
 `node_modules/@waiyubaodian/ui-kit` 会是指向 SDK 目录的软链（symlink），
@@ -616,7 +616,7 @@ saveTheme('en', 'teal');                   // 手动选色后 resolveTheme('en')
 ### 13.1 安装与构建配置
 
 ```bash
-cd /Users/zhua/WorkBuddy/2026-11-22-18-07-57/lingua-ops/web
+cd /Users/zhua/workSpace/projects/lingua-ops/web
 npm i file:../../../2026-11-22-14-24-29/ui-kit-sdk
 ```
 
